@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>My Mapbox Map</title>
+<title>Amherstburg Map</title>
 <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no">
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.css" rel="stylesheet">
 <script src="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.js"></script>
@@ -17,46 +17,13 @@
 <div id="map"></div>
 
 <script>
-mapboxgl.accessToken = 'YOUR_TOKEN_HERE';
+mapboxgl.accessToken = 'pk.eyJ1IjoiamVubmlmZXJmcmVjayIsImEiOiJjbW8xM3RlZXMwZnFhMnFvbmY1bG4wdHI5In0.PVEwz9c7SlEU7P4cpPCQVw';
 
 const map = new mapboxgl.Map({
   container: 'map',
   style: 'mapbox://styles/jenniferfreck/cmo140hcu006f01pc7hk6g83f',
   center: [-83.1117, 42.1061],
   zoom: 14
-});
-
-map.on('load', () => {
-
-  const popupLayers = [
-    'Site',
-    'Site Boundary'
-  ];
-
-  popupLayers.forEach(layerId => {
-
-    map.on('click', layerId, (e) => {
-      const feature = e.features[0];
-
-      new mapboxgl.Popup({ offset: [0, -10] })
-        .setLngLat(e.lngLat)
-        .setHTML(`
-          <h3>${feature.properties.Address}</h3>
-          <p>${feature.properties.Intro}</p>
-        `)
-        .addTo(map);
-    });
-
-    map.on('mouseenter', layerId, () => {
-      map.getCanvas().style.cursor = 'pointer';
-    });
-
-    map.on('mouseleave', layerId, () => {
-      map.getCanvas().style.cursor = '';
-    });
-
-  });
-
 });
 </script>
 
